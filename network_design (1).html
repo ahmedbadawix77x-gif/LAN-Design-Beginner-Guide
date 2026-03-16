@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تصميم الشبكة المحلية - دليل شامل للمبتدئين</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .cover {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .cover h1 { font-size: 32px; margin-bottom: 12px; font-weight: 700; }
+  .cover p  { font-size: 16px; opacity: 0.85; max-width: 600px; margin: 0 auto; }
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 18px;
+    font-size: 13px;
+    margin-top: 18px;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 30px 20px 60px; }
+
+  /* TOC */
+  .toc {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-right: 5px solid #3949ab;
+  }
+  .toc h2 { color: #1a237e; margin-bottom: 16px; font-size: 18px; }
+  .toc ol { padding-right: 20px; }
+  .toc li { margin: 8px 0; }
+  .toc a { color: #3949ab; text-decoration: none; font-weight: 500; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* Steps */
+  .step {
+    background: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e8eaf6;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .step-num {
+    background: #3949ab;
+    color: white;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step h2 { color: #1a237e; font-size: 20px; }
+
+  p { margin-bottom: 12px; }
+
+  /* Code blocks */
+  .code-block {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+  }
+  .code-block pre {
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre;
+  }
+  .code-label {
+    background: #3949ab;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 6px 6px 0 0;
+    display: inline-block;
+    margin-bottom: -2px;
+    margin-right: 0;
+    direction: ltr;
+    letter-spacing: 0.5px;
+  }
+  /* syntax colors */
+  .kw  { color: #cba6f7; }  /* keywords */
+  .cm  { color: #6c7086; font-style: italic; }  /* comments */
+  .st  { color: #a6e3a1; }  /* strings/values */
+  .nm  { color: #fab387; }  /* numbers/names */
+  .cl  { color: #89dceb; }  /* commands */
+
+  /* Info boxes */
+  .info-box {
+    background: #e8f5e9;
+    border-right: 4px solid #43a047;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .info-box.warning {
+    background: #fff8e1;
+    border-color: #fb8c00;
+  }
+  .info-box.tip {
+    background: #e3f2fd;
+    border-color: #1e88e5;
+  }
+  .info-box strong { display: block; margin-bottom: 4px; }
+
+  /* Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .data-table th {
+    background: #3949ab;
+    color: white;
+    padding: 10px 14px;
+    text-align: right;
+    font-weight: 600;
+  }
+  .data-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .data-table tr:nth-child(even) td { background: #f5f5f5; }
+  .data-table tr:hover td { background: #e8eaf6; }
+
+  /* Diagram container */
+  .diagram-section {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .diagram-section h2 {
+    color: #1a237e;
+    font-size: 20px;
+    margin-bottom: 8px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8eaf6;
+  }
+  .diagram-section p { color: #555; margin-bottom: 16px; }
+
+  /* Flow text */
+  .flow-box {
+    background: #f3f4fd;
+    border: 1px solid #c5cae9;
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    direction: ltr;
+    text-align: center;
+    color: #1a237e;
+    letter-spacing: 0.5px;
+    margin: 14px 0;
+  }
+
+  /* Layer badges */
+  .layer-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 2px 4px;
+  }
+  .badge-core   { background: #ede7f6; color: #4527a0; }
+  .badge-dist   { background: #e0f2f1; color: #00695c; }
+  .badge-access { background: #e3f2fd; color: #0d47a1; }
+  .badge-server { background: #fce4ec; color: #880e4f; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #888;
+    font-size: 13px;
+    border-top: 1px solid #ddd;
+  }
+
+  @media print {
+    body { background: white; }
+    .step, .diagram-section, .toc { box-shadow: none; border: 1px solid #ddd; }
+    .cover { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>🖧 تصميم الشبكة المحلية للمؤسسة</h1>
+  <p>دليل شامل خطوة بخطوة من الصفر — مع الأكواد الكاملة والرسوم التوضيحية</p>
+  <div class="badge">للمبتدئين — بدون حذف أي خطوة</div>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>📋 فهرس المحتوى</h2>
+    <ol>
+      <li><a href="#s1">المتطلبات والحسابات</a></li>
+      <li><a href="#s2">هيكل الشبكة بالأرقام</a></li>
+      <li><a href="#s3">رسم هيكل الشبكة الكامل</a></li>
+      <li><a href="#s4">اختيار الأجهزة</a></li>
+      <li><a href="#s5">توصيل الكابلات بالترتيب</a></li>
+      <li><a href="#s6">تقسيم عناوين IP (Subnetting)</a></li>
+      <li><a href="#s7">إعداد VLAN</a></li>
+      <li><a href="#s8">إعداد Access Switch لكل طابق</a></li>
+      <li><a href="#s9">إعداد Distribution Switch</a></li>
+      <li><a href="#s10">إعداد Core Switch</a></li>
+      <li><a href="#s11">إعداد DHCP (توزيع IP تلقائي)</a></li>
+      <li><a href="#s12">اختبار الشبكة</a></li>
+    </ol>
+  </div>
+
+  <!-- DIAGRAM -->
+  <div class="diagram-section" id="diagram">
+    <h2>🗺️ الشكل العام للشبكة — نظرة من الأعلى</h2>
+    <p>الشبكة مبنية على 3 طبقات رئيسية: المركز (Core) ← التوزيع (Distribution) ← الوصول (Access). هذا هو أكثر تصميم احترافي وموثوق في الصناعة.</p>
+
+    <svg width="100%" viewBox="0 0 680 600" xmlns="http://www.w3.org/2000/svg" style="font-family:Arial,sans-serif;">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Internet -->
+      <rect x="265" y="12" width="150" height="38" rx="10" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.2"/>
+      <text x="340" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#1a237e">الإنترنت 🌐</text>
+
+      <!-- Core Router -->
+      <line x1="340" y1="50" x2="340" y2="78" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="200" y="78" width="280" height="50" rx="10" fill="#ede7f6" stroke="#7b1fa2" stroke-width="1.5"/>
+      <text x="340" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#4a148c">Core Router — راوتر مركزي</text>
+      <text x="340" y="117" text-anchor="middle" font-size="11" fill="#6a1b9a">يوجّه حركة البيانات بين الشبكة والإنترنت</text>
+
+      <!-- Core Switch -->
+      <line x1="340" y1="128" x2="340" y2="158" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="200" y="158" width="280" height="50" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+      <text x="340" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#4a148c">Core Switch — سويتش مركزي (10 Gbps)</text>
+      <text x="340" y="197" text-anchor="middle" font-size="11" fill="#6a1b9a">يربط كل شيء — قلب الشبكة</text>
+
+      <!-- Servers connected to core -->
+      <line x1="200" y1="183" x2="110" y2="183" stroke="#c62828" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="20" y="162" width="90" height="48" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.2"/>
+      <text x="65" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#b71c1c">5 خوادم</text>
+      <text x="65" y="198" text-anchor="middle" font-size="10" fill="#c62828">1 Gbps كل</text>
+
+      <!-- Distribution lines -->
+      <line x1="250" y1="208" x2="140" y2="260" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="340" y1="208" x2="340" y2="260" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="430" y1="208" x2="540" y2="260" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Distribution Switches -->
+      <rect x="50" y="260" width="180" height="50" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+      <text x="140" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#004d40">Distribution Switch</text>
+      <text x="140" y="298" text-anchor="middle" font-size="11" fill="#00695c">طوابق 1-2-3 (1 Gbps)</text>
+
+      <rect x="250" y="260" width="180" height="50" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+      <text x="340" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#004d40">Distribution Switch</text>
+      <text x="340" y="298" text-anchor="middle" font-size="11" fill="#00695c">طوابق 4-5-6 (1 Gbps)</text>
+
+      <rect x="450" y="260" width="180" height="50" rx="10" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+      <text x="540" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#004d40">Distribution Switch</text>
+      <text x="540" y="298" text-anchor="middle" font-size="11" fill="#00695c">طوابق 7-8-9 (1 Gbps)</text>
+
+      <!-- Access Switch lines -->
+      <line x1="140" y1="310" x2="140" y2="360" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="340" y1="310" x2="340" y2="360" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="540" y1="310" x2="540" y2="360" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Access Switches -->
+      <rect x="50" y="360" width="180" height="50" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+      <text x="140" y="380" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">Access Switches × 3</text>
+      <text x="140" y="398" text-anchor="middle" font-size="11" fill="#1565c0">24 منفذ × 100 Mbps لكل</text>
+
+      <rect x="250" y="360" width="180" height="50" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+      <text x="340" y="380" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">Access Switches × 3</text>
+      <text x="340" y="398" text-anchor="middle" font-size="11" fill="#1565c0">24 منفذ × 100 Mbps لكل</text>
+
+      <rect x="450" y="360" width="180" height="50" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+      <text x="540" y="380" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">Access Switches × 3</text>
+      <text x="540" y="398" text-anchor="middle" font-size="11" fill="#1565c0">24 منفذ × 100 Mbps لكل</text>
+
+      <!-- Computer lines -->
+      <line x1="140" y1="410" x2="140" y2="458" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="340" y1="410" x2="340" y2="458" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="540" y1="410" x2="540" y2="458" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Computers -->
+      <rect x="50" y="458" width="180" height="44" rx="10" fill="#f1f8e9" stroke="#558b2f" stroke-width="1.5"/>
+      <text x="140" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#33691e">20+ حاسب / طابق 💻</text>
+      <text x="140" y="494" text-anchor="middle" font-size="10" fill="#558b2f">100 Mbps بالمشاركة</text>
+
+      <rect x="250" y="458" width="180" height="44" rx="10" fill="#f1f8e9" stroke="#558b2f" stroke-width="1.5"/>
+      <text x="340" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#33691e">20+ حاسب / طابق 💻</text>
+      <text x="340" y="494" text-anchor="middle" font-size="10" fill="#558b2f">100 Mbps بالمشاركة</text>
+
+      <rect x="450" y="458" width="180" height="44" rx="10" fill="#f1f8e9" stroke="#558b2f" stroke-width="1.5"/>
+      <text x="540" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#33691e">20+ حاسب / طابق 💻</text>
+      <text x="540" y="494" text-anchor="middle" font-size="10" fill="#558b2f">100 Mbps بالمشاركة</text>
+
+      <!-- Legend -->
+      <rect x="30" y="522" width="12" height="12" rx="2" fill="#ede7f6" stroke="#7b1fa2"/>
+      <text x="48" y="533" font-size="11" fill="#555">طبقة المركز (Core)</text>
+      <rect x="180" y="522" width="12" height="12" rx="2" fill="#e0f2f1" stroke="#00695c"/>
+      <text x="198" y="533" font-size="11" fill="#555">طبقة التوزيع (Distribution)</text>
+      <rect x="380" y="522" width="12" height="12" rx="2" fill="#e3f2fd" stroke="#1565c0"/>
+      <text x="398" y="533" font-size="11" fill="#555">طبقة الوصول (Access)</text>
+      <rect x="530" y="522" width="12" height="12" rx="2" fill="#ffebee" stroke="#c62828"/>
+      <text x="548" y="533" font-size="11" fill="#555">الخوادم</text>
+
+      <!-- Speed labels on arrows -->
+      <text x="380" y="148" font-size="10" fill="#7b1fa2" font-weight="600">10 Gbps</text>
+      <text x="80" y="240" font-size="10" fill="#00695c" font-weight="600">10G Fiber</text>
+      <text x="160" y="345" font-size="10" fill="#1565c0" font-weight="600">1 Gbps</text>
+    </svg>
+
+    <div class="info-box tip">
+      <strong>💡 لماذا 3 طبقات؟</strong>
+      هذا التصميم يسمى "Hierarchical Network Design" — وهو المعيار الصناعي لأي شبكة احترافية. كل طبقة لها وظيفة واضحة، مما يسهّل الصيانة والتوسع مستقبلاً.
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step" id="s1">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <h2>فهم المتطلبات وعمل الحساب</h2>
+    </div>
+    <p>قبل أي شيء لازم نحسب الأرقام بدقة عشان نختار الأجهزة الصح بدون تبذير في الميزانية ولا نقص في الأداء.</p>
+
+    <div class="code-label">CALCULATION</div>
+    <div class="code-block"><pre><span class="cm"># ====================================================</span>
+<span class="cm"># حساب احتياجات الشبكة</span>
+<span class="cm"># ====================================================</span>
+
+<span class="cm"># المعطيات:</span>
+<span class="st">عدد الطوابق        = 9</span>
+<span class="st">حاسبات لكل طابق   = 20 حاسب (على الأقل)</span>
+<span class="st">سرعة كل حاسب      = 100 Mbps</span>
+<span class="st">عدد الخوادم       = 5 خوادم</span>
+<span class="st">سرعة كل خادم      = 1 Gbps = 1000 Mbps</span>
+
+<span class="cm"># الحسابات:</span>
+<span class="st">إجمالي الحاسبات   = 9 × 20 = 180 حاسب</span>
+<span class="st">سرعة كل طابق كاملاً = 20 × 100 Mbps = 2000 Mbps = 2 Gbps</span>
+
+<span class="cm"># لكن في الواقع مش كل الأجهزة بتشتغل بكامل السرعة في نفس الوقت</span>
+<span class="cm"># نستخدم معامل يسمى Oversubscription Ratio = 4:1</span>
+<span class="cm"># يعني الـ uplink الفعلي للطابق = 2 Gbps / 4 = 500 Mbps</span>
+<span class="cm"># → نختار 1 Gbps uplink للأمان (أكبر من 500 Mbps)</span>
+
+<span class="st">uplink كل طابق    = 1 Gbps</span>
+<span class="st">uplink كل مجموعة 3 طوابق = 3 × 1 Gbps = 3 Gbps → نختار 10 Gbps</span>
+<span class="st">Core Switch       = يحتاج منافذ 10 Gbps</span></pre></div>
+
+    <table class="data-table">
+      <tr><th>المكوّن</th><th>السرعة المطلوبة</th><th>السرعة المختارة</th><th>السبب</th></tr>
+      <tr><td>حاسب ← Access Switch</td><td>100 Mbps</td><td>100 Mbps (CAT5e)</td><td>متطلب المؤسسة مباشرةً</td></tr>
+      <tr><td>Access Switch ← Distribution</td><td>500 Mbps</td><td>1 Gbps (CAT6)</td><td>هامش أمان × 2</td></tr>
+      <tr><td>Distribution ← Core</td><td>3 Gbps</td><td>10 Gbps (Fiber)</td><td>مستقبل التوسع + أمان</td></tr>
+      <tr><td>Servers ← Core</td><td>1 Gbps</td><td>1 Gbps (CAT6A)</td><td>متطلب المؤسسة مباشرةً</td></tr>
+    </table>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" id="s2">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <h2>تصميم هيكل الشبكة بالأرقام</h2>
+    </div>
+    <p>بناءً على الحسابات، هنحدد عدد الأجهزة المطلوبة بالضبط.</p>
+
+    <div class="code-label">DESIGN SPEC</div>
+    <div class="code-block"><pre><span class="cm"># ====================================================</span>
+<span class="cm"># طبقة الوصول — Access Layer</span>
+<span class="cm"># ====================================================</span>
+<span class="st">كل طابق يحتاج      → سويتش 24 منفذ × 100 Mbps</span>
+<span class="st">عدد طوابق          = 9</span>
+<span class="st">إجمالي Access Switches = 9 سويتش</span>
+<span class="cm"># كل سويتش: 24 منفذ للحاسبات + منفذ Uplink بـ 1 Gbps للطابق التالي</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># طبقة التوزيع — Distribution Layer</span>
+<span class="cm"># ====================================================</span>
+<span class="st">كل Distribution Switch يخدم 3 طوابق</span>
+<span class="st">9 طوابق / 3 = 3 Distribution Switches</span>
+<span class="cm"># كل سويتش: 3 منافذ Downlink (للطوابق) + 1 منفذ Uplink 10G للـ Core</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># طبقة المركز — Core Layer</span>
+<span class="cm"># ====================================================</span>
+<span class="st">Core Switch (1 جهاز)</span>
+<span class="st">المنافذ المطلوبة:</span>
+<span class="st">  - 3 منافذ 10G  → للـ Distribution Switches الثلاثة</span>
+<span class="st">  - 5 منافذ 1G   → للخوادم الخمسة</span>
+<span class="st">  - 1 منفذ 10G   → للـ Core Router</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># ملخص الأجهزة</span>
+<span class="cm"># ====================================================</span>
+<span class="nm">Core Router         × 1</span>
+<span class="nm">Core Switch         × 1    (10 Gbps منافذ)</span>
+<span class="nm">Distribution Switch × 3    (1G + 10G منافذ)</span>
+<span class="nm">Access Switch       × 9    (24 port × 100M)</span>
+<span class="nm">Servers             × 5    (موجودة مسبقاً)</span></pre></div>
+  </div>
+
+  <!-- DIAGRAM 2 -->
+  <div class="diagram-section">
+    <h2>🔌 رسم توضيحي: كيف تتصل طوابق المبنى</h2>
+    <p>كل طابق فيه سويتش وصول (Access Switch) يصعد بكابل إلى سويتش التوزيع في الدور الأرضي أو غرفة الاتصالات.</p>
+    <svg width="100%" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" style="font-family:Arial,sans-serif;">
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- Building outline -->
+      <rect x="30" y="20" width="200" height="290" rx="6" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="130" y="15" text-anchor="middle" font-size="12" fill="#607d8b" font-weight="600">المبنى</text>
+
+      <!-- Floors 9 to 1 -->
+      <rect x="50" y="30" width="160" height="26" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+      <text x="130" y="47" text-anchor="middle" font-size="11" fill="#0d47a1">طابق 9 — Access Switch</text>
+      <rect x="50" y="64" width="160" height="26" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+      <text x="130" y="81" text-anchor="middle" font-size="11" fill="#0d47a1">طابق 8 — Access Switch</text>
+      <rect x="50" y="98" width="160" height="26" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+      <text x="130" y="115" text-anchor="middle" font-size="11" fill="#0d47a1">طابق 7 — Access Switch</text>
+      <rect x="50" y="136" width="160" height="26" rx="5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+      <text x="130" y="153" text-anchor="middle" font-size="11" fill="#004d40" font-weight="700">طابق 6 — Distribution 2</text>
+      <rect x="50" y="170" width="160" height="26" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+      <text x="130" y="187" text-anchor="middle" font-size="11" fill="#0d47a1">طابق 5 — Access Switch</text>
+      <rect x="50" y="204" width="160" height="26" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+      <text x="130" y="221" text-anchor="middle" font-size="11" fill="#0d47a1">طابق 4 — Access Switch</text>
+      <rect x="50" y="242" width="160" height="26" rx="5" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+      <text x="130" y="259" text-anchor="middle" font-size="11" fill="#004d40" font-weight="700">طابق 3 — Distribution 1</text>
+      <rect x="50" y="276" width="160" height="26" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+      <text x="130" y="293" text-anchor="middle" font-size="11" fill="#0d47a1">طوابق 1-2 — Access Switches</text>
+
+      <!-- Arrows from upper floors to distribution -->
+      <line x1="210" y1="43" x2="240" y2="100" stroke="#1565c0" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="210" y1="77" x2="240" y2="110" stroke="#1565c0" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="244" y="108" font-size="10" fill="#1565c0">Fiber 1G</text>
+      <text x="244" y="120" font-size="10" fill="#1565c0">↓ Distribution</text>
+
+      <!-- Core area -->
+      <rect x="340" y="100" width="300" height="140" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="490" y="118" text-anchor="middle" font-size="12" fill="#b71c1c" font-weight="700">غرفة الاتصالات (Server Room)</text>
+      <rect x="360" y="128" width="260" height="40" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+      <text x="490" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#4a148c">Core Switch (10 Gbps)</text>
+      <rect x="360" y="178" width="260" height="40" rx="8" fill="#fffde7" stroke="#f57f17" stroke-width="1.5"/>
+      <text x="490" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">5 Servers + Core Router</text>
+
+      <!-- Big arrow building to server room -->
+      <line x1="230" y1="180" x2="358" y2="170" stroke="#c62828" stroke-width="2" marker-end="url(#arrow2)"/>
+      <text x="290" y="165" font-size="11" fill="#c62828" font-weight="600">Fiber 10G</text>
+
+      <!-- Legend -->
+      <rect x="340" y="270" width="12" height="12" rx="2" fill="#e3f2fd" stroke="#1565c0"/>
+      <text x="358" y="281" font-size="11" fill="#555">Access Switch (طابق)</text>
+      <rect x="490" y="270" width="12" height="12" rx="2" fill="#e0f2f1" stroke="#00695c"/>
+      <text x="508" y="281" font-size="11" fill="#555">Distribution Switch</text>
+      <rect x="340" y="294" width="12" height="12" rx="2" fill="#f3e5f5" stroke="#7b1fa2"/>
+      <text x="358" y="305" font-size="11" fill="#555">Core Switch</text>
+    </svg>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step" id="s3">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <h2>اختيار الأجهزة المناسبة</h2>
+    </div>
+    <p>هنا بنختار الأجهزة بناءً على الميزانية مع تحقيق المواصفات المطلوبة. هكذا تختار أفضل جهاز بأقل سعر.</p>
+
+    <div class="code-label">HARDWARE SELECTION</div>
+    <div class="code-block"><pre><span class="cm"># ====================================================</span>
+<span class="cm"># 1. Core Switch — سويتش مركزي × 1</span>
+<span class="cm"># ====================================================</span>
+<span class="st">المواصفات المطلوبة:</span>
+<span class="nm">  - منافذ 10 Gbps SFP+</span>
+<span class="nm">  - يدعم VLAN و IP Routing</span>
+<span class="nm">  - موثوقية عالية (لأنه قلب الشبكة)</span>
+<span class="st">الخيارات:</span>
+<span class="nm">  - Cisco Catalyst 9300-24UX      (احترافي جداً، سعر مرتفع)</span>
+<span class="nm">  - MikroTik CRS326-24G-2S+RM     (ممتاز، سعر معقول جداً ✓)</span>
+<span class="nm">  - HPE Aruba 2930F               (وسط بين الاثنين)</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 2. Distribution Switch × 3</span>
+<span class="cm"># ====================================================</span>
+<span class="st">المواصفات المطلوبة:</span>
+<span class="nm">  - منافذ 1 Gbps Downlink (للطوابق)</span>
+<span class="nm">  - منافذ 10 Gbps Uplink (للـ Core)</span>
+<span class="nm">  - يدعم VLAN Trunking</span>
+<span class="st">الخيارات:</span>
+<span class="nm">  - Cisco SG350X-24              (احترافي وموثوق)</span>
+<span class="nm">  - TP-Link TL-SG3428X           (اقتصادي ويفي بالغرض ✓)</span>
+<span class="nm">  - MikroTik CRS328-24P          (ممتاز إذا احتجت PoE)</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 3. Access Switch × 9 (واحد لكل طابق)</span>
+<span class="cm"># ====================================================</span>
+<span class="st">المواصفات المطلوبة:</span>
+<span class="nm">  - 24 منفذ × 100 Mbps / 1 Gbps للحاسبات</span>
+<span class="nm">  - منفذ Uplink 1 Gbps للـ Distribution</span>
+<span class="st">الخيارات (من الأرخص للأغلى):</span>
+<span class="nm">  - TP-Link TL-SG1024D (بدون إدارة — للميزانية المحدودة ✓)</span>
+<span class="nm">  - TP-Link TL-SG2428P (مُدار + PoE — للكاميرات والهواتف)</span>
+<span class="nm">  - Cisco SG250-26     (مُدار مع VLAN كامل)</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 4. Core Router × 1</span>
+<span class="cm"># ====================================================</span>
+<span class="st">المواصفات المطلوبة:</span>
+<span class="nm">  - يدعم NAT و Firewall</span>
+<span class="nm">  - منفذ WAN للإنترنت</span>
+<span class="nm">  - منفذ LAN بـ 1-10 Gbps</span>
+<span class="st">الخيارات:</span>
+<span class="nm">  - MikroTik CCR2004-1G-12S+2XS  (قوي جداً وبسعر ممتاز ✓)</span>
+<span class="nm">  - Cisco ISR 1100               (مؤسسي احترافي)</span>
+<span class="nm">  - Ubiquiti EdgeRouter 4        (اقتصادي ومناسب)</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 5. الكابلات</span>
+<span class="cm"># ====================================================</span>
+<span class="st">داخل الطوابق (حاسب → Access Switch):</span>
+<span class="nm">  CAT6 UTP  (تدعم 1 Gbps حتى 100 متر) ← مثالي للـ 100 Mbps المطلوبة</span>
+
+<span class="st">بين الطوابق (Access → Distribution):</span>
+<span class="nm">  CAT6A أو Fiber OM3  (تدعم 10 Gbps حتى 300 متر)</span>
+
+<span class="st">بين المركز وغرفة الاتصالات:</span>
+<span class="nm">  Fiber Optic OM4 (10 Gbps حتى 400 متر)</span>
+<span class="nm">  يحتاج SFP+ Transceiver (محول بصري)</span></pre></div>
+
+    <div class="info-box warning">
+      <strong>⚠️ تنبيه مهم عند الشراء</strong>
+      تأكد أن كابلات الـ Fiber تأتي مع SFP+ Transceivers متوافقة مع الأجهزة. Cisco لها transceivers خاصة بها لا تعمل مع غيرها، بينما MikroTik و TP-Link يقبلان transceivers عامة (Generic) بأسعار أقل بكثير.
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step" id="s4">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <h2>توصيل الكابلات — الترتيب الصحيح</h2>
+    </div>
+    <p>ابدأ دائماً من الأسفل لأعلى: ابدأ بمد الكابلات في الطوابق، ثم ارفع للـ Distribution، ثم للـ Core.</p>
+
+    <div class="code-label">CABLING ORDER</div>
+    <div class="code-block"><pre><span class="cm"># الخطوة 1: في كل طابق</span>
+<span class="st">حاسب 1 ──[CAT6]──► منفذ 1 في Access Switch</span>
+<span class="st">حاسب 2 ──[CAT6]──► منفذ 2 في Access Switch</span>
+<span class="st">...حتى 20 جهاز...</span>
+<span class="st">حاسب 20──[CAT6]──► منفذ 20 في Access Switch</span>
+<span class="cm"># المنفذ 24 (أو آخر منفذ) = Uplink يروح للـ Distribution</span>
+
+<span class="cm"># الخطوة 2: من الطابق للـ Distribution Switch</span>
+<span class="st">Access Switch (طابق 1) ──[CAT6A/Fiber]──► منفذ 1 في Distribution Switch</span>
+<span class="st">Access Switch (طابق 2) ──[CAT6A/Fiber]──► منفذ 2 في Distribution Switch</span>
+<span class="st">Access Switch (طابق 3) ──[CAT6A/Fiber]──► منفذ 3 في Distribution Switch</span>
+
+<span class="cm"># الخطوة 3: من الـ Distribution للـ Core Switch</span>
+<span class="st">Distribution Switch 1 ──[Fiber 10G + SFP+]──► منفذ SFP+ 1 في Core Switch</span>
+<span class="st">Distribution Switch 2 ──[Fiber 10G + SFP+]──► منفذ SFP+ 2 في Core Switch</span>
+<span class="st">Distribution Switch 3 ──[Fiber 10G + SFP+]──► منفذ SFP+ 3 في Core Switch</span>
+
+<span class="cm"># الخطوة 4: الخوادم والـ Router</span>
+<span class="st">Server 1 ──[CAT6A]──► منفذ G1 في Core Switch</span>
+<span class="st">Server 2 ──[CAT6A]──► منفذ G2 في Core Switch</span>
+<span class="st">Server 3 ──[CAT6A]──► منفذ G3 في Core Switch</span>
+<span class="st">Server 4 ──[CAT6A]──► منفذ G4 في Core Switch</span>
+<span class="st">Server 5 ──[CAT6A]──► منفذ G5 في Core Switch</span>
+<span class="st">Core Router──[Fiber]──► منفذ SFP+ 10 في Core Switch</span>
+<span class="st">Core Router──[WAN Port]──► مزود الإنترنت (ISP)</span></pre></div>
+
+    <div class="flow-box">
+      [حاسب] ──CAT6──► [Access Switch] ──Fiber 1G──► [Distribution Switch] ──Fiber 10G──► [Core Switch] ──► [Router] ──► [Internet]
+                                                                                                   │
+                                                                                              [5 Servers]
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step" id="s5">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <h2>تقسيم عناوين IP — Subnetting</h2>
+    </div>
+    <p>نعطي كل طابق شبكة IP منفصلة عشان نقدر نتحكم في حركة المرور ونحدد صلاحيات الوصول بسهولة.</p>
+
+    <div class="code-label">IP ADDRESSING SCHEME</div>
+    <div class="code-block"><pre><span class="cm"># ====================================================</span>
+<span class="cm"># الشبكة الرئيسية: 192.168.0.0/16</span>
+<span class="cm"># توفر 65,534 عنوان IP — أكثر من كافٍ للمستقبل</span>
+<span class="cm"># ====================================================</span>
+
+<span class="cm"># طوابق المبنى — كل طابق Subnet منفصل بـ /24 (يسع 254 جهاز)</span>
+<span class="st">طابق 1:   Network 192.168.1.0/24  | Gateway: 192.168.1.1  | Range: .2 → .254</span>
+<span class="st">طابق 2:   Network 192.168.2.0/24  | Gateway: 192.168.2.1  | Range: .2 → .254</span>
+<span class="st">طابق 3:   Network 192.168.3.0/24  | Gateway: 192.168.3.1  | Range: .2 → .254</span>
+<span class="st">طابق 4:   Network 192.168.4.0/24  | Gateway: 192.168.4.1  | Range: .2 → .254</span>
+<span class="st">طابق 5:   Network 192.168.5.0/24  | Gateway: 192.168.5.1  | Range: .2 → .254</span>
+<span class="st">طابق 6:   Network 192.168.6.0/24  | Gateway: 192.168.6.1  | Range: .2 → .254</span>
+<span class="st">طابق 7:   Network 192.168.7.0/24  | Gateway: 192.168.7.1  | Range: .2 → .254</span>
+<span class="st">طابق 8:   Network 192.168.8.0/24  | Gateway: 192.168.8.1  | Range: .2 → .254</span>
+<span class="st">طابق 9:   Network 192.168.9.0/24  | Gateway: 192.168.9.1  | Range: .2 → .254</span>
+
+<span class="cm"># شبكة الخوادم — منفصلة تماماً للأمان</span>
+<span class="st">Servers:  Network 192.168.100.0/24 | Gateway: 192.168.100.1 | Range: .10 → .254</span>
+
+<span class="cm"># شبكة إدارة الشبكة نفسها (للسويتشات والراوتر)</span>
+<span class="st">Mgmt:     Network 192.168.200.0/24 | Gateway: 192.168.200.1 | Range: .10 → .254</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># شرح معنى /24 للمبتدئ:</span>
+<span class="cm"># /24 تعني subnet mask = 255.255.255.0</span>
+<span class="cm"># يعني أول 3 أرقام ثابتة، الرقم الأخير يتغير (0-255)</span>
+<span class="cm"># 192.168.1.0 → الشبكة نفسها (لا تُستخدم للأجهزة)</span>
+<span class="cm"># 192.168.1.1 → عادةً الـ Gateway (الراوتر أو الـ SVI)</span>
+<span class="cm"># 192.168.1.2 → 192.168.1.254 → تُعطى للأجهزة (254 جهاز)</span>
+<span class="cm"># 192.168.1.255 → Broadcast (لا تُستخدم للأجهزة)</span>
+<span class="cm"># ====================================================</span></pre></div>
+
+    <div class="info-box">
+      <strong>💡 لماذا نفصل الخوادم في شبكة منفصلة؟</strong>
+      عشان نقدر نضع Firewall Rules تسمح فقط لموظفين معينين بالوصول للخوادم. كمان لو حصل مشكلة في طابق ما، مش هتأثر على الخوادم.
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step" id="s6">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <h2>إعداد VLAN — تقسيم الشبكة منطقياً</h2>
+    </div>
+    <p>الـ VLAN (Virtual LAN) بيخلّيك تعزل الطوابق عن بعض رغم إنهم متصلين بنفس الأسلاك المادية. هو زي إنك بتبني جدار غير مرئي بين كل طابق.</p>
+
+    <div class="code-label">CISCO IOS — VLAN CONFIGURATION</div>
+    <div class="code-block"><pre><span class="cm"># ادخل على الـ Core Switch أو Distribution Switch</span>
+<span class="cl">enable</span>
+<span class="cl">configure terminal</span>
+
+<span class="cm"># إنشاء VLAN لكل طابق</span>
+<span class="kw">vlan</span> <span class="nm">10</span>
+ <span class="kw">name</span> <span class="st">Floor_1</span>
+<span class="kw">vlan</span> <span class="nm">20</span>
+ <span class="kw">name</span> <span class="st">Floor_2</span>
+<span class="kw">vlan</span> <span class="nm">30</span>
+ <span class="kw">name</span> <span class="st">Floor_3</span>
+<span class="kw">vlan</span> <span class="nm">40</span>
+ <span class="kw">name</span> <span class="st">Floor_4</span>
+<span class="kw">vlan</span> <span class="nm">50</span>
+ <span class="kw">name</span> <span class="st">Floor_5</span>
+<span class="kw">vlan</span> <span class="nm">60</span>
+ <span class="kw">name</span> <span class="st">Floor_6</span>
+<span class="kw">vlan</span> <span class="nm">70</span>
+ <span class="kw">name</span> <span class="st">Floor_7</span>
+<span class="kw">vlan</span> <span class="nm">80</span>
+ <span class="kw">name</span> <span class="st">Floor_8</span>
+<span class="kw">vlan</span> <span class="nm">90</span>
+ <span class="kw">name</span> <span class="st">Floor_9</span>
+<span class="kw">vlan</span> <span class="nm">100</span>
+ <span class="kw">name</span> <span class="st">Servers</span>
+<span class="kw">vlan</span> <span class="nm">200</span>
+ <span class="kw">name</span> <span class="st">Management</span>
+
+<span class="cm"># تحقق من الـ VLANs المُنشأة</span>
+<span class="cl">end</span>
+<span class="cl">show vlan brief</span>
+<span class="cm"># المفروض تشوف كل الـ VLANs اللي أنشأتها في القائمة</span>
+
+<span class="cm"># حفظ الإعدادات (مهم جداً — بدونه تُفقد بعد الإعادة)</span>
+<span class="cl">write memory</span></pre></div>
+
+    <div class="info-box tip">
+      <strong>🔵 ما هو الفرق بين Access Port وTrunk Port؟</strong>
+      <br><strong>Access Port:</strong> منفذ عادي — ينتمي لـ VLAN واحدة فقط — يتصل بالحاسبات والخوادم.
+      <br><strong>Trunk Port:</strong> منفذ بيحمل بيانات من أكثر من VLAN — يتصل بين السويتشات (Uplinks).
+      <br>تخيّل Trunk زي طريق سريع بثلاث حارات، كل حارة = VLAN مختلفة. الـ Access Port زي شارع جانبي لحارة واحدة فقط.
+    </div>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="step" id="s7">
+    <div class="step-header">
+      <div class="step-num">7</div>
+      <h2>إعداد Access Switch لكل طابق</h2>
+    </div>
+    <p>هنكرر هذا الإعداد على كل واحد من الـ 9 سويتشات — فقط غيّر رقم الـ VLAN والـ hostname حسب رقم الطابق.</p>
+
+    <div class="code-label">CISCO IOS — ACCESS SWITCH (مثال: طابق 1)</div>
+    <div class="code-block"><pre><span class="cl">enable</span>
+<span class="cl">configure terminal</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 1. تسمية الجهاز (hostname) عشان تعرف انت على إيه</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">hostname</span> <span class="st">AccessSwitch-Floor1</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 2. تعيين VLAN لكل المنافذ التي تتصل بالحاسبات</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface range</span> <span class="nm">FastEthernet 0/1 - 23</span>
+ <span class="kw">switchport mode access</span>
+ <span class="kw">switchport access vlan</span> <span class="nm">10</span>       <span class="cm"># VLAN 10 = طابق 1</span>
+ <span class="kw">spanning-tree portfast</span>           <span class="cm"># يسرّع وقت الاتصال (30 ثانية → 2 ثانية)</span>
+ <span class="kw">no shutdown</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 3. تعيين منفذ الـ Uplink (المنفذ 24 يروح للـ Distribution)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/1</span>
+ <span class="kw">description</span> <span class="st">"Uplink to Distribution-Switch-1"</span>
+ <span class="kw">switchport mode trunk</span>             <span class="cm"># trunk يسمح بمرور أكثر من VLAN</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">switchport trunk allowed vlan</span> <span class="nm">10,200</span>
+ <span class="kw">no shutdown</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 4. إعداد IP للإدارة (عشان تقدر تدخل عليه remotely)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface</span> <span class="nm">vlan 200</span>
+ <span class="kw">ip address</span> <span class="st">192.168.200.11</span> <span class="st">255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">ip default-gateway</span> <span class="st">192.168.200.1</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 5. تأمين الجهاز (أساسي جداً)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">enable secret</span> <span class="st">StrongPassword123!</span>    <span class="cm"># كلمة مرور وضع الإدارة</span>
+<span class="kw">line console 0</span>
+ <span class="kw">password</span> <span class="st">ConsolePass456!</span>
+ <span class="kw">login</span>
+<span class="kw">line vty 0 4</span>
+ <span class="kw">password</span> <span class="st">RemotePass789!</span>
+ <span class="kw">login</span>
+ <span class="kw">transport input</span> <span class="nm">ssh</span>               <span class="cm"># السماح فقط بـ SSH (لا Telnet)</span>
+
+<span class="cm"># حفظ</span>
+<span class="cl">end</span>
+<span class="cl">write memory</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># تكرار لباقي الطوابق — غيّر فقط:</span>
+<span class="cm"># hostname: AccessSwitch-Floor2, Floor3, ..., Floor9</span>
+<span class="cm"># vlan:     20, 30, 40, 50, 60, 70, 80, 90</span>
+<span class="cm"># IP إدارة: 192.168.200.12, .13, .14, ...20</span>
+<span class="cm"># ====================================================</span></pre></div>
+  </div>
+
+  <!-- STEP 8 -->
+  <div class="step" id="s8">
+    <div class="step-header">
+      <div class="step-num">8</div>
+      <h2>إعداد Distribution Switch</h2>
+    </div>
+    <p>سويتش التوزيع يجمع الطوابق ويرفعها للـ Core. هنكرر هذا الإعداد 3 مرات لكل Distribution Switch.</p>
+
+    <div class="code-label">CISCO IOS — DISTRIBUTION SWITCH (مثال: طوابق 1-2-3)</div>
+    <div class="code-block"><pre><span class="cl">enable</span>
+<span class="cl">configure terminal</span>
+
+<span class="kw">hostname</span> <span class="st">DistSwitch-Floors1-3</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># منافذ Downlink من الطوابق (Access Switches)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/1</span>
+ <span class="kw">description</span> <span class="st">"Downlink from Floor1 AccessSwitch"</span>
+ <span class="kw">switchport mode trunk</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">switchport trunk allowed vlan</span> <span class="nm">10,200</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/2</span>
+ <span class="kw">description</span> <span class="st">"Downlink from Floor2 AccessSwitch"</span>
+ <span class="kw">switchport mode trunk</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">switchport trunk allowed vlan</span> <span class="nm">20,200</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/3</span>
+ <span class="kw">description</span> <span class="st">"Downlink from Floor3 AccessSwitch"</span>
+ <span class="kw">switchport mode trunk</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">switchport trunk allowed vlan</span> <span class="nm">30,200</span>
+ <span class="kw">no shutdown</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># منفذ Uplink للـ Core Switch (10 Gbps عبر Fiber)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface</span> <span class="nm">TenGigabitEthernet 0/1</span>
+ <span class="kw">description</span> <span class="st">"Uplink to Core Switch"</span>
+ <span class="kw">switchport mode trunk</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">switchport trunk allowed vlan</span> <span class="nm">10,20,30,200</span>
+ <span class="kw">no shutdown</span>
+
+<span class="cm"># IP للإدارة</span>
+<span class="kw">interface</span> <span class="nm">vlan 200</span>
+ <span class="kw">ip address</span> <span class="st">192.168.200.21</span> <span class="st">255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+<span class="kw">ip default-gateway</span> <span class="st">192.168.200.1</span>
+
+<span class="cl">end</span>
+<span class="cl">write memory</span>
+
+<span class="cm"># للـ DistSwitch-Floors4-6: غيّر VLANs إلى 40,50,60</span>
+<span class="cm"># للـ DistSwitch-Floors7-9: غيّر VLANs إلى 70,80,90</span></pre></div>
+  </div>
+
+  <!-- STEP 9 -->
+  <div class="step" id="s9">
+    <div class="step-header">
+      <div class="step-num">9</div>
+      <h2>إعداد Core Switch — قلب الشبكة</h2>
+    </div>
+    <p>الـ Core Switch هو المسؤول عن الـ Inter-VLAN Routing — أي السماح للطوابق المختلفة بالتواصل مع بعضها ومع الخوادم.</p>
+
+    <div class="code-label">CISCO IOS — CORE SWITCH (الإعداد الكامل)</div>
+    <div class="code-block"><pre><span class="cl">enable</span>
+<span class="cl">configure terminal</span>
+
+<span class="kw">hostname</span> <span class="st">CoreSwitch-Main</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 1. منافذ الـ Distribution Switches (10G Fiber)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface</span> <span class="nm">TenGigabitEthernet 0/1</span>
+ <span class="kw">description</span> <span class="st">"To DistSwitch-Floors1-3"</span>
+ <span class="kw">switchport mode trunk</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">switchport trunk allowed vlan</span> <span class="nm">10,20,30,200</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">TenGigabitEthernet 0/2</span>
+ <span class="kw">description</span> <span class="st">"To DistSwitch-Floors4-6"</span>
+ <span class="kw">switchport mode trunk</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">switchport trunk allowed vlan</span> <span class="nm">40,50,60,200</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">TenGigabitEthernet 0/3</span>
+ <span class="kw">description</span> <span class="st">"To DistSwitch-Floors7-9"</span>
+ <span class="kw">switchport mode trunk</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">switchport trunk allowed vlan</span> <span class="nm">70,80,90,200</span>
+ <span class="kw">no shutdown</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 2. منافذ الخوادم (Access Ports — VLAN 100)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/1</span>
+ <span class="kw">description</span> <span class="st">"Server-1"</span>
+ <span class="kw">switchport mode access</span>
+ <span class="kw">switchport access vlan</span> <span class="nm">100</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/2</span>
+ <span class="kw">description</span> <span class="st">"Server-2"</span>
+ <span class="kw">switchport mode access</span>
+ <span class="kw">switchport access vlan</span> <span class="nm">100</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/3</span>
+ <span class="kw">description</span> <span class="st">"Server-3"</span>
+ <span class="kw">switchport mode access</span>
+ <span class="kw">switchport access vlan</span> <span class="nm">100</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/4</span>
+ <span class="kw">description</span> <span class="st">"Server-4"</span>
+ <span class="kw">switchport mode access</span>
+ <span class="kw">switchport access vlan</span> <span class="nm">100</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">GigabitEthernet 0/5</span>
+ <span class="kw">description</span> <span class="st">"Server-5"</span>
+ <span class="kw">switchport mode access</span>
+ <span class="kw">switchport access vlan</span> <span class="nm">100</span>
+ <span class="kw">no shutdown</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 3. منفذ الـ Core Router</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface</span> <span class="nm">TenGigabitEthernet 0/10</span>
+ <span class="kw">description</span> <span class="st">"Uplink to Core Router"</span>
+ <span class="kw">switchport mode trunk</span>
+ <span class="kw">switchport trunk encapsulation dot1q</span>
+ <span class="kw">no shutdown</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 4. SVI — Switched Virtual Interfaces</span>
+<span class="cm"># هذا هو "الجسر" بين الـ VLANs — يسمح للطوابق بالتواصل</span>
+<span class="cm"># كل SVI هو الـ Default Gateway لشبكة الطابق</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">interface</span> <span class="nm">Vlan10</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 1"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.1.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan20</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 2"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.2.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan30</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 3"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.3.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan40</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 4"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.4.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan50</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 5"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.5.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan60</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 6"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.6.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan70</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 7"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.7.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan80</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 8"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.8.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan90</span>
+ <span class="kw">description</span> <span class="st">"Gateway Floor 9"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.9.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan100</span>
+ <span class="kw">description</span> <span class="st">"Gateway Servers"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.100.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="kw">interface</span> <span class="nm">Vlan200</span>
+ <span class="kw">description</span> <span class="st">"Gateway Management"</span>
+ <span class="kw">ip address</span> <span class="st">192.168.200.1 255.255.255.0</span>
+ <span class="kw">no shutdown</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># 5. تفعيل IP Routing (الأهم — بدونه VLANs مش هتتكلم مع بعض)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">ip routing</span>
+
+<span class="cm"># الطريق الافتراضي للإنترنت (عبر الراوتر)</span>
+<span class="kw">ip route</span> <span class="nm">0.0.0.0 0.0.0.0</span> <span class="st">192.168.200.254</span>  <span class="cm"># IP الراوتر على شبكة الإدارة</span>
+
+<span class="cl">end</span>
+<span class="cl">write memory</span></pre></div>
+  </div>
+
+  <!-- STEP 10 -->
+  <div class="step" id="s10">
+    <div class="step-header">
+      <div class="step-num">10</div>
+      <h2>إعداد DHCP — توزيع IP تلقائياً</h2>
+    </div>
+    <p>الـ DHCP Server يوزع عناوين IP تلقائياً على الأجهزة لما تتصل بالشبكة. هيجي على الـ Core Switch أو عليه راوتر منفصل.</p>
+
+    <div class="code-label">CISCO IOS — DHCP SERVER CONFIGURATION</div>
+    <div class="code-block"><pre><span class="cl">enable</span>
+<span class="cl">configure terminal</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># طابق 1 — DHCP Pool</span>
+<span class="cm"># ====================================================</span>
+<span class="cm"># أولاً: استبعد العناوين الثابتة (للسويتشات والطابعات وما شابه)</span>
+<span class="kw">ip dhcp excluded-address</span> <span class="nm">192.168.1.1 192.168.1.20</span>
+
+<span class="cm"># ثانياً: إنشاء الـ Pool</span>
+<span class="kw">ip dhcp pool</span> <span class="st">Floor_1</span>
+ <span class="kw">network</span> <span class="nm">192.168.1.0 255.255.255.0</span>     <span class="cm"># الشبكة الكاملة</span>
+ <span class="kw">default-router</span> <span class="nm">192.168.1.1</span>            <span class="cm"># الـ Gateway = الـ SVI</span>
+ <span class="kw">dns-server</span> <span class="nm">8.8.8.8 8.8.4.4</span>           <span class="cm"># Google DNS</span>
+ <span class="kw">lease</span> <span class="nm">1</span>                               <span class="cm"># الـ IP يتجدد كل يوم</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># طابق 2</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">ip dhcp excluded-address</span> <span class="nm">192.168.2.1 192.168.2.20</span>
+<span class="kw">ip dhcp pool</span> <span class="st">Floor_2</span>
+ <span class="kw">network</span> <span class="nm">192.168.2.0 255.255.255.0</span>
+ <span class="kw">default-router</span> <span class="nm">192.168.2.1</span>
+ <span class="kw">dns-server</span> <span class="nm">8.8.8.8 8.8.4.4</span>
+ <span class="kw">lease</span> <span class="nm">1</span>
+
+<span class="cm"># كرر نفس الخطوتين لطوابق 3-4-5-6-7-8-9</span>
+<span class="cm"># فقط غيّر رقم الطابق في كل مرة: .3, .4, .5 ... إلخ</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># الخوادم (عادةً بتاخد IPs ثابتة)</span>
+<span class="cm"># ====================================================</span>
+<span class="kw">ip dhcp excluded-address</span> <span class="nm">192.168.100.1 192.168.100.50</span>
+<span class="kw">ip dhcp pool</span> <span class="st">Servers</span>
+ <span class="kw">network</span> <span class="nm">192.168.100.0 255.255.255.0</span>
+ <span class="kw">default-router</span> <span class="nm">192.168.100.1</span>
+ <span class="kw">dns-server</span> <span class="nm">8.8.8.8 8.8.4.4</span>
+ <span class="kw">lease</span> <span class="nm">infinite</span>  <span class="cm"># الخوادم بتاخد IP دائم</span>
+
+<span class="cl">end</span>
+<span class="cl">write memory</span>
+
+<span class="cm"># ====================================================</span>
+<span class="cm"># التحقق من عمل الـ DHCP</span>
+<span class="cm"># ====================================================</span>
+<span class="cl">show ip dhcp binding</span>          <span class="cm"># الأجهزة التي أخذت IP</span>
+<span class="cl">show ip dhcp pool</span>              <span class="cm"># إحصائيات كل Pool</span>
+<span class="cl">show ip dhcp conflict</span>         <span class="cm"># تعارضات في الـ IPs (المفروض فارغة)</span></pre></div>
+
+    <div class="info-box">
+      <strong>💡 ما الفرق بين excluded-address والـ Pool range؟</strong>
+      <code>excluded-address</code> يقول للـ DHCP "لا توزع هذه العناوين تلقائياً" — نستخدمها للأجهزة التي تحتاج IP ثابت (سويتشات، طابعات، كاميرات). الـ Pool يعطي باقي العناوين للحاسبات تلقائياً.
+    </div>
+  </div>
+
+  <!-- STEP 11 -->
+  <div class="step" id="s11">
+    <div class="step-header">
+      <div class="step-num">11</div>
+      <h2>اختبار الشبكة — التأكد من كل شيء يعمل</h2>
+    </div>
+    <p>بعد ما تخلص الإعداد، لازم تختبر كل طبقة من الشبكة بالترتيب — من الأقرب للأبعد.</p>
+
+    <div class="code-label">WINDOWS CMD — اختبار من حاسب في الطابق 1</div>
+    <div class="code-block"><pre><span class="cm">REM ====================================================</span>
+<span class="cm">REM الخطوة 1: تحقق إن الحاسب أخد IP من الـ DHCP</span>
+<span class="cm">REM ====================================================</span>
+<span class="cl">ipconfig</span>
+
+<span class="cm">REM المفروض تشوف:</span>
+<span class="st">IPv4 Address......: 192.168.1.XX      (أي رقم من .21 إلى .254)</span>
+<span class="st">Subnet Mask.......: 255.255.255.0</span>
+<span class="st">Default Gateway...: 192.168.1.1       (الـ SVI اللي عملناه في الـ Core Switch)</span>
+
+<span class="cm">REM ====================================================</span>
+<span class="cm">REM الخطوة 2: تأكد من الاتصال بالـ Gateway (الـ SVI)</span>
+<span class="cm">REM ====================================================</span>
+<span class="cl">ping 192.168.1.1</span>
+<span class="cm">REM المفروض تجي 4 ردود Replay from 192.168.1.1</span>
+
+<span class="cm">REM ====================================================</span>
+<span class="cm">REM الخطوة 3: تأكد من الاتصال بخادم (Inter-VLAN Routing)</span>
+<span class="cm">REM ====================================================</span>
+<span class="cl">ping 192.168.100.10</span>
+<span class="cm">REM لو ردّ → Inter-VLAN Routing شغال ✓</span>
+<span class="cm">REM لو ما ردّ → راجع "ip routing" على الـ Core Switch</span>
+
+<span class="cm">REM ====================================================</span>
+<span class="cm">REM الخطوة 4: تأكد من وصول الإنترنت</span>
+<span class="cm">REM ====================================================</span>
+<span class="cl">ping 8.8.8.8</span>
+<span class="cm">REM لو ردّ → الإنترنت شغال ✓</span>
+<span class="cl">ping google.com</span>
+<span class="cm">REM لو ردّ → DNS شغال ✓</span>
+<span class="cm">REM لو ping 8.8.8.8 شغال لكن ping google.com مش شغال → مشكلة في DNS</span>
+
+<span class="cm">REM ====================================================</span>
+<span class="cm">REM الخطوة 5: اختبار السرعة الفعلية</span>
+<span class="cm">REM حمّل برنامج iperf3 من https://iperf.fr</span>
+<span class="cm">REM ====================================================</span>
+<span class="cm">REM على حاسب الاستقبال:</span>
+<span class="cl">iperf3 -s</span>
+
+<span class="cm">REM على حاسب الإرسال (غيّر الـ IP للحاسب الآخر):</span>
+<span class="cl">iperf3 -c 192.168.1.50 -t 30</span>
+<span class="cm">REM المفروض تشوف سرعة قريبة من 94-98 Mbps (أقل بقليل من 100 بسبب overhead)</span></pre></div>
+
+    <div class="code-label">CISCO IOS — اختبار من على السويتش نفسه</div>
+    <div class="code-block"><pre><span class="cm"># ====================================================</span>
+<span class="cm"># أوامر مفيدة للتشخيص</span>
+<span class="cm"># ====================================================</span>
+
+<span class="cm"># عرض حالة كل المنافذ</span>
+<span class="cl">show interfaces status</span>
+<span class="cm"># connected = متصل ✓ | notconnect = مفصول | err-disabled = فيه مشكلة</span>
+
+<span class="cm"># عرض الـ VLANs والمنافذ المرتبطة بها</span>
+<span class="cl">show vlan brief</span>
+
+<span class="cm"># عرض حالة Trunk Ports</span>
+<span class="cl">show interfaces trunk</span>
+
+<span class="cm"># عرض جدول الـ Routing</span>
+<span class="cl">show ip route</span>
+<span class="cm"># المفروض تشوف كل الشبكات: 192.168.1.0, .2.0, .3.0 ... إلخ</span>
+
+<span class="cm"># اختبار ping من السويتش نفسه</span>
+<span class="cl">ping 192.168.2.1</span>    <span class="cm"># من Core Switch لـ Gateway طابق 2</span>
+
+<span class="cm"># تتبع المسار (traceroute)</span>
+<span class="cl">traceroute 8.8.8.8</span>
+<span class="cm"># هيوضحلك كل hop المرور بيه للوصول للإنترنت</span>
+
+<span class="cm"># عرض سجل الأخطاء</span>
+<span class="cl">show logging</span></pre></div>
+
+    <div class="info-box warning">
+      <strong>⚠️ أكثر مشاكل الشبكة شيوعاً وكيف تحلها</strong>
+      <br>• <strong>الحاسب ما بياخدش IP:</strong> تأكد DHCP شغال على الـ Core Switch وإن منفذه في الـ Access Switch على الـ VLAN الصح.
+      <br>• <strong>Ping داخلي ما بيشتغلش:</strong> تأكد من وجود "ip routing" على الـ Core Switch وإن الـ SVIs موجودة وشغالة.
+      <br>• <strong>الإنترنت مش شغال:</strong> تأكد من الـ default route وإن الـ NAT شغال على الـ Core Router.
+      <br>• <strong>السرعة أقل من 100 Mbps:</strong> تحقق من نوع الكابل (لازم CAT6)، وتأكد المنفذ على السويتش بيدعم 100 Mbps وليس 10 Mbps.
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="step" id="s12">
+    <div class="step-header">
+      <div class="step-num">✓</div>
+      <h2>ملخص الخطوات والملاحظات النهائية</h2>
+    </div>
+
+    <table class="data-table">
+      <tr><th>#</th><th>الخطوة</th><th>الجهاز</th><th>المفتاح</th></tr>
+      <tr><td>1</td><td>احسب الاحتياجات</td><td>ورقة وقلم</td><td>Oversubscription 4:1</td></tr>
+      <tr><td>2</td><td>صمّم الهيكل</td><td>—</td><td>3 طبقات: Core / Distribution / Access</td></tr>
+      <tr><td>3</td><td>اشترِ الأجهزة</td><td>—</td><td>MikroTik اقتصادي، Cisco احترافي</td></tr>
+      <tr><td>4</td><td>مد الكابلات</td><td>—</td><td>CAT6 داخل الطابق، Fiber بين الطوابق</td></tr>
+      <tr><td>5</td><td>خطّط الـ IPs</td><td>—</td><td>كل طابق Subnet منفصل /24</td></tr>
+      <tr><td>6</td><td>أنشئ VLANs</td><td>Core Switch</td><td>VLAN 10,20,30...90,100,200</td></tr>
+      <tr><td>7</td><td>اعمل Access Switches</td><td>كل سويتش طابق</td><td>Trunk Uplink + Access Ports</td></tr>
+      <tr><td>8</td><td>اعمل Distribution</td><td>3 سويتشات</td><td>Trunk من وإلى</td></tr>
+      <tr><td>9</td><td>اعمل Core Switch</td><td>Core Switch</td><td>SVIs + ip routing</td></tr>
+      <tr><td>10</td><td>فعّل DHCP</td><td>Core Switch</td><td>Pool لكل VLAN</td></tr>
+      <tr><td>11</td><td>اختبر الشبكة</td><td>كل الأجهزة</td><td>ping + iperf3</td></tr>
+    </table>
+
+    <div class="info-box tip">
+      <strong>🔵 ملاحظة للمبتدئ — ماذا تدرس بعد ذلك؟</strong>
+      الأوامر هنا بتخص Cisco IOS. لو استخدمت MikroTik أو TP-Link، الأوامر بتختلف في الشكل لكن الفكرة واحدة تماماً. ابدأ بدراسة: CCNA من Cisco (الشهادة الأشهر في الشبكات)، أو دورة Network+ من CompTIA. كلاهما يغطي كل هذه المفاهيم بتفصيل عميق.
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  تصميم الشبكة المحلية للمؤسسة — دليل المبتدئين الشامل
+</footer>
+
+</body>
+</html>
